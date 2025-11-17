@@ -17,8 +17,8 @@ import { Tooltip } from "react-tooltip";
 import { convertDate } from "../utils/ConvertTime.js";
 import { useInstitutions } from "../hooks/useInstitutions.js";
 import { generatePDF } from "../utils/generatePDF.js";
-import { generateEXCEL } from "../utils/generateEXCEL.js";
-import { FilterIcon } from "../components/icons/AdminIcons.jsx"
+import { generateExcel } from "../utils/generateExcel.js";
+import { FilterIcon } from "../components/icons/AdminIcons.jsx";
 
 function ReportsPage() {
   const navigate = useNavigate();
@@ -193,8 +193,10 @@ function ReportsPage() {
           >
             <DownloadIcon /> Descargar PDF
           </button>
-          {/* <button
-            onClick={() => generateEXCEL({ sortedReports })}
+          
+          { /* TODO: finalizar esta funcionalidad 
+          <button 
+            onClick={() => generateExcel({ sortedReports })}
             className="btn-download excel"
             data-tooltip-id="download-tooltip"
           >

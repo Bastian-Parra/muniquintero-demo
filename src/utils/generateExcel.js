@@ -2,7 +2,7 @@ import * as XLSX from 'xlsx';
 import { convertDate } from "./ConvertTime.js";
 import capitalizeFirstLetter from "./capitalizeFirstLetter.js";
 
-export const generateEXCEL = ({ sortedReports }) => {
+export const generateExcel = ({ sortedReports }) => {
   const workbook = XLSX.utils.book_new();
   
   // Datos para Excel

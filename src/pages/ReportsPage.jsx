@@ -193,13 +193,13 @@ function ReportsPage() {
           >
             <DownloadIcon /> Descargar PDF
           </button>
-          <button
+          {/* <button
             onClick={() => generateEXCEL({ sortedReports })}
             className="btn-download excel"
             data-tooltip-id="download-tooltip"
           >
             <DownloadIcon /> Formato Excel
-          </button>
+          </button> */}
           <Tooltip
             id="download-tooltip"
             content="Al hacer clic, estarás descargando los reportes que hayas filtrado con anterioridad. Si no filtraste nada, se descargarán todos los reportes creados hasta la fecha."

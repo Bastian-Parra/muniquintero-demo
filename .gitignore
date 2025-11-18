@@ -14,9 +14,8 @@ dist-ssr/
 .vite/          # Caché de Vite
 
 # Variables de entorno
-.env            # Excluye todos los .env
-.env.*          # (opcional, si usas múltiples entornos)
-!.env.example   # Pero mantén el .env.example
+.env
+.env.*
 
 # Editor/IDE
 .vscode/*

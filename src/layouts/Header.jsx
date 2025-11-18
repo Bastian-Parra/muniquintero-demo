@@ -26,7 +26,7 @@ function Header() {
 
   return (
     <header>
-      <div>
+      <div className="logo-container">
         <LogoComponent />
       </div>
 

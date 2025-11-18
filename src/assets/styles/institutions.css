@@ -1,29 +1,29 @@
 .institutions-container {
-    width: 20%;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 0px 5px 0px 5px;
-    margin-top: 10px;
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0px 5px 0px 5px;
+  margin-top: 10px;
 }
 
 .title-situation {
-    font-size: 17px;
-    margin: 0;
-    padding: 5px;
-    font-weight: 600;
-    text-align: center;
-    border-radius: 5px;
-    border: 1px solid #e3e3e3;
+  font-size: 17px;
+  margin: 0;
+  padding: 5px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid #e3e3e3;
 }
 
 .institution-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 5px;
-    padding: 10px;
-    border: 1px solid #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 5px;
+  padding: 10px;
+  border: 1px solid #e3e3e3;
 }
 
 .institution-card div {
@@ -37,8 +37,24 @@
 }
 
 .institution-card p {
-    margin: 0;
+  margin: 0;
+  padding: 5px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .institutions-container {
+    width: 100% !important;
+    padding: 0;
+  }
+
+  .institution-card div {
+    font-size: 14px;
     padding: 5px;
-    font-size: 17px;
-    font-weight: 500;
+  }
+
+  .institution-card p {
+    font-size: 14px;
+  }
 }

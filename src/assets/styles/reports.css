@@ -164,11 +164,74 @@ input[type="text"] {
 }
 
 
+/* ========================================= */
+/*           RESPONSIVE REPORTS PAGE         */
+/* ========================================= */
 
-/* Responsive Design */
+/* 1) FILTROS RESPONSIVOS (CELULAR / TABLET) */
+@media (max-width: 900px) {
 
-@media (max-width: 767px) {
-    .reports-table {
-        width: 70%;
-    }
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .search-container label {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .search-container input,
+  .search-container select {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .btn-download {
+    width: 100%;
+    justify-content: center;
+  }
+
 }
+
+/* 2) TABLA RESPONSIVA */
+@media (max-width: 768px) {
+
+  /* Activa scroll horizontal SOLO en móvil */
+  .reports-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Aumenta el padding para que no se vea aplastada */
+  .reports-table th,
+  .reports-table td {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  /* Centrar acciones */
+  .action-container {
+    justify-content: center;
+  }
+}
+
+/* 3) PAGINACIÓN EN MOBILE */
+@media (max-width: 500px) {
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pagination button {
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin: 2px;
+  }
+}
+
+
+

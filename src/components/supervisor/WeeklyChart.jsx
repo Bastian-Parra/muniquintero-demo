@@ -21,6 +21,7 @@ function WeeklyChart({ currentWeekData, lastWeekData, isLoading, error }) {
           maintainAspectRatio: false,
           barThickness: 20,
         }}
+        style={{ height: "auto", maxHeight: "620px" }}
       />
     </div>
   );

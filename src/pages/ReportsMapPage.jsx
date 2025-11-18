@@ -1,7 +1,7 @@
 import ContainerSection from "../components/ContainerSection.jsx";
 import MapSubmenu from "../components/supervisor/MapSubmenu.jsx";
 import { useFetchStatistics } from "../utils/fetchStatistics.js";
-import "../assets/styles/stats.css";
+import "../assets/styles/map.css";
 
 function ReportsMapPage() {
   const { selectedMap, setSelectedMap } = useFetchStatistics();

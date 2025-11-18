@@ -63,7 +63,7 @@ const PieChart = ({ selectedSituation }) => {
 
   if (!selectedSituation) {
     return (
-      <div id="select-situation-msg">
+      <div id="select-situation-msg" style={{ textAlign: "center"}}>
         Selecciona una situación para ver el gráfico.
       </div>
     );

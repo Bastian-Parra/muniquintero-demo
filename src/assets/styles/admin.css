@@ -94,7 +94,7 @@
     transition: 0.5s;
 }
 
-.situations-admin-container h2:hover{
+.situations-admin-container h2:hover {
     cursor: pointer;
     color: #fff;
 }
@@ -251,7 +251,7 @@
     max-width: 350px;
 }
 
-.situation-info button{
+.situation-info button {
     padding: 0;
     margin: 0;
     background: none;
@@ -273,3 +273,90 @@
     gap: 10px;
 }
 
+/* ========================================== */
+/*        RESPONSIVE FOR SITUATIONS PAGE       */
+/* ========================================== */
+
+/* Tablet y Mobile */
+@media (max-width: 1024px) {
+
+    /* Cambiar a columna */
+    .situations-page {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Contenedores ocupan todo el ancho */
+    .institutions-container {
+        width: 100% !important;
+        order: 1;
+    }
+
+    .situations-admin-container,
+    .selection-panel,
+    .selected-situations {
+        width: 100% !important;
+    }
+
+    /* Evitar textos cortados en cards */
+    .situation-card ul {
+        flex-direction: column;
+    }
+
+    .situation-card li {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Mejorar items en mobile */
+    .situation-item {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .situation-item span {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Botones */
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .situations-btn {
+        width: 100%;
+    }
+}
+
+
+/* MOBILE HARD MODE */
+@media (max-width: 600px) {
+
+    .institutions-container p,
+    .title-situation {
+        font-size: 14px;
+    }
+
+    .situation-card {
+        padding: 8px;
+    }
+
+    .situation-item {
+        padding: 8px;
+    }
+
+    .actions button {
+        padding: 8px 10px;
+    }
+
+    .situation-item button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .situation-card ul {
+        gap: 8px;
+    }
+}

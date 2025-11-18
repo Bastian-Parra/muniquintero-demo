@@ -8,7 +8,7 @@ function MapSubmenu({ selectedMap, setSelectedMap }) {
     <>
       <div className="map-submenu-container">
         <div className="map-submenu">
-          <div>
+          <div className="map-buttons">
             <button
               className={selectedMap === "daily" ? "active" : ""}
               onClick={() => setSelectedMap("daily")}

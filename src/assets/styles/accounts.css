@@ -6,14 +6,18 @@
 
 .users-table-section {
   width: 75%;
+  padding: 0;
 }
 
 .create-user-section {
   width: 25%;
   border-radius: 5px;
-  border: 2px solid #e3e3e3;
-  padding: 10px;
+  border: 1px solid #e3e3e3;
   max-height: 350px;
+}
+
+.create-user-form {
+  padding: 10px;
 }
 
 
@@ -41,11 +45,12 @@
 }
 
 .users-content table {
+  background: #fff;
   border-collapse: separate;
   border-radius: 5px;
   border-spacing: 0;
   overflow: hidden;
-  border: 1px solid #e3e3e3;
+  border: 1px solid #ccc;
   width: 100%;
 }
 
@@ -153,3 +158,84 @@
   transition: 0.5s;
   color: #fff;
 }
+
+/* =============== */
+/*  DESKTOP BASE   */
+/* =============== */
+
+.users-table-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table-section th,
+.users-table-section td {
+  padding: 10px;
+  text-align: left;
+}
+
+/* =============== */
+/*    MOBILE       */
+/* =============== */
+
+@media (max-width: 900px) {
+
+  /* Contenedor con scroll horizontal */
+  .users-table-section {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .users-table-section table {
+    width: max-content; /* importantísimo */
+    min-width: 600px;   /* evita deformación */
+    display: block;
+    border-radius: 5px;
+  }
+
+  /* Encabezado responsive */
+  .users-table-section th {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Celdas responsive */
+  .users-table-section td {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Ajustar botones */
+  .account-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .account-actions button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  /* Cambia de fila a columna */
+  .users-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* El formulario arriba */
+  .create-user-section {
+    order: 1;
+    width: 100%;
+  }
+
+  /* La tabla abajo */
+  .users-table-section {
+    order: 2;
+    width: 100%;
+  }
+}
+

@@ -14,7 +14,7 @@ function Form({
   selectedSituation,
   setShowSituationModal,
   setLocation,
-  formRef
+  formRef,
 }) {
   return (
     <section className="reports-section">

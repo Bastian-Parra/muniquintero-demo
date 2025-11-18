@@ -38,7 +38,7 @@
 
 .login-form button {
     padding: 10px;
-    
+
     font-size: 20px;
     border-radius: 5px;
     margin: 10px 0px 10px 0px;
@@ -87,8 +87,10 @@
         bottom: -50px;
         opacity: 0;
     }
+
     to {
-        bottom: 100px; /* Ajusta esto según el diseño de tu contenedor de login */
+        bottom: 100px;
+        /* Ajusta esto según el diseño de tu contenedor de login */
         opacity: 1;
     }
 }
@@ -119,26 +121,11 @@
 }
 
 
-/* Laptop pequenia */
-@media (max-width: 768px) {
-    .login-form input {
-        border: 1px solid #e3e3e3;
-        padding: 20px;
-        font-size: 20px;
-    }
-    .login-form label {
-        font-size: 20px;
-    }
+/* 376px */
+@media (min-width: 376px) {
 
-    .login-form button {
-        font-size: 20px;
-    }
 
-    .error-login {
-        font-size: 20px;
-        align-items: center;
-        width: 400px;
-        padding: 20px;
-        text-align: center;
+    .login-form {
+        width: 300px;
     }
 }

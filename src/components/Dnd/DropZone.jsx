@@ -1,8 +1,8 @@
-import { useDrop } from 'react-dnd';
+import { useDrop } from "react-dnd";
 
 const DropZone = ({ onDrop, children }) => {
   const [{ isOver }, drop] = useDrop(() => ({
-    accept: 'SITUATION',
+    accept: "SITUATION",
     drop: (item) => onDrop(item.situation),
     collect: (monitor) => ({
       isOver: !!monitor.isOver(),
@@ -13,9 +13,9 @@ const DropZone = ({ onDrop, children }) => {
     <div
       ref={drop}
       style={{
-        backgroundColor: isOver ? '#f0f0f0' : 'transparent',
-        minHeight: '100px',
-        width: '50%',
+        backgroundColor: isOver ? "#f0f0f0" : "transparent",
+        minHeight: "100px",
+        width: "50%",
       }}
     >
       {children}

@@ -21,7 +21,10 @@ function Historial({ userId }) {
 
   return (
     <section className="historial-section">
-      <h1> <HistoryIcon/> últimos reportes Creados</h1>
+      <h1>
+        {" "}
+        <HistoryIcon /> últimos reportes Creados
+      </h1>
       <div className="historial-content">
         {reports.length > 0 ? (
           reports.map((report) => (

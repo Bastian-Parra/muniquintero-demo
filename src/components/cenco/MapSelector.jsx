@@ -64,7 +64,12 @@ function MapSelector({ location, onLocationSelect }) {
     <MapContainer
       center={location || [-32.791174287507445, -71.52095317840578]}
       zoom={14}
-      style={{ height: "650px", width: "auto" , border: "1px solid #FFAB85", borderRadius: "5px"}}
+      style={{
+        height: "650px",
+        width: "auto",
+        border: "1px solid #FFAB85",
+        borderRadius: "5px",
+      }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

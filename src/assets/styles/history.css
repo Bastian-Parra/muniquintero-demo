@@ -1,0 +1,41 @@
+
+.shift-history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shift-history-table th {
+    
+    text-transform: uppercase;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    background-color: #f3f3f3;
+}
+.shift-history-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination button {
+    margin: 0 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+    background-color: #f3f3f3;
+}
+
+.pagination button:hover {
+    cursor: pointer;
+    background-color: #ccc;
+}
+
+

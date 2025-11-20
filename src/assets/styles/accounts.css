@@ -45,24 +45,20 @@
 }
 
 .users-content table {
-  background: #fff;
   border-collapse: separate;
   border-radius: 5px;
-  border-spacing: 0;
   overflow: hidden;
-  border: 1px solid #ccc;
   width: 100%;
 }
 
 .users-content table td {
-  padding: 5px;
-  text-align: left;
-  border: 1px solid #e3e3e3;
+  padding: 20px;
+  border-bottom: 1px solid #ccc;
 }
 
 .users-content th {
-  padding: 5px;
-  text-align: left;
+  text-transform: uppercase;
+  padding: 5px;;
   background-color: #e3e3e3;
 }
 
@@ -96,7 +92,7 @@
 .disabled-button {
   opacity: 0.5;
   cursor: not-allowed;
-  background-color: #cccccc;
+  background-color: red;
 }
 
 .radio-group {
@@ -142,21 +138,16 @@
 }
 
 .account-actions button {
-  margin-right: 10px;
   border: none;
-  padding: 5px 10px 5px 10px;
-  background: var(--color-500);
-  color: #fff;
-  border-radius: 5px;
-  font-weight: 600;
-  font-size: 12px;
+  background: none;
 }
 
 .account-actions button:hover {
   cursor: pointer;
-  background: var(--color-600);
-  transition: 0.5s;
-  color: #fff;
+}
+
+.delete-button {
+  color: red;
 }
 
 /* =============== */

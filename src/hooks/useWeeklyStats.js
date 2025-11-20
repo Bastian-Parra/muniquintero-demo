@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import StatisticsAPI from "../api/statistics.js";
 
-export const useWeeklyStats = () => {
+export const useWeeklyStats = (refreshFlag) => {
   const [currentWeekData, setCurrentWeekData] = useState([]);
   const [lastWeekData, setLastWeekData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ export const useWeeklyStats = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [refreshFlag]);
 
   useEffect(() => {
     fetchWeeklyData();
@@ -35,7 +35,7 @@ export const useWeeklyStats = () => {
     return () => {
       // Cancelar peticiones pendientes si es necesario
     };
-  }, [fetchWeeklyData]);
+  }, [fetchWeeklyData, refreshFlag]);
 
   return { 
     currentWeekData, 

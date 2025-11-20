@@ -93,7 +93,7 @@ const FilteredReportsChart = ({ selectedDay, selectedShift }) => {
 
   return (
     <Doughnut
-      style={{ maxHeight: "470px" }}
+      style={{ maxHeight: "450px", display: "flex", justifyContent: "center" }}
       data={chartData}
       options={{
         plugins: {

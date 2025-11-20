@@ -51,7 +51,23 @@ const ToastsTypes = {
 
   Welcome() {
     toast.success("Inicio de sesión exitoso. ¡Bienvenido/a!")
-  }
+  },
+
+  TurnStarted() {
+    toast.success("Turno iniciado exitosamente.")
+  },
+
+  TurnFinished() {
+    toast.success("Turno finalizado exitosamente.")
+  },
+
+  TurnError() {
+    toast.error("Error al iniciar turno")
+  },
+
+  TurnFinishedError() {
+    toast.error("Error al finalizar turno")
+  },
 } 
 
 export default ToastsTypes

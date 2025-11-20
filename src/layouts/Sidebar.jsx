@@ -1,17 +1,17 @@
 import {
-  AdminIcon,
-  StatsIcon,
-  ReportsIcon,
   LogoutIcon,
-  MapIcon,
+  HistorialIcon,
   HamburgerIcon,
 } from "../components/icons/NavIcons.jsx";
-import { AdminSubmenuIcons } from "../components/icons/AdminSubmenuIcons.jsx";
 import BaseModal from "../components/modals/BaseModal.jsx";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext.jsx";
 import { useState } from "react";
 import "../assets/styles/sidebar.css";
+
+import { useShiftSession } from "../hooks/useShiftSession.js";
+import { startShift, closeShift } from "../api/shiftSession.js";
+import ToastsTypes from "../components/toasts/toasts.js";
 
 function Sidebar() {
   const { logout, user } = useAuth();
@@ -20,33 +20,53 @@ function Sidebar() {
   const [showModal, setShowModal] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const handleCloseModal = () => {
-    setShowModal(false);
+  const {
+    hasActiveShift,
+    activeShiftSession,
+    startShift: startShiftFN,
+    endShift: endShiftFN,
+    loading,
+  } = useShiftSession();
+
+  if (!user) return null;
+
+  const handleStartShift = async () => {
+    try {
+      await startShiftFN(3); // o 4 según el turno
+      ToastsTypes.TurnStarted();
+    } catch {
+      ToastsTypes.TurnError();
+    }
   };
 
+  const handleEndShift = async () => {
+    try {
+      await endShiftFN();
+      ToastsTypes.TurnFinished();
+    } catch {
+      ToastsTypes.TurnFinishedError();
+    }
+  };
+
+  const handleCloseModal = () => setShowModal(false);
   const handleConfirmLogout = () => {
     logout();
     setShowModal(false);
   };
+  const handleLogoutClick = () => setShowModal(true);
 
-  const handleLogoutClick = () => {
-    setShowModal(true);
-  };
-
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
+  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
   return (
     <>
       <button className="hamburger-btn" onClick={toggleSidebar}>
         <HamburgerIcon />
       </button>
+
       <aside className={sidebarOpen ? "active" : ""}>
         <ul className={menuOpen ? "show" : ""}>
           {user.role === "SUPERVISOR" && (
             <>
-              {/* MENU PRINCIPAL (SUPERVISOR) */}
               <label>OPCIONES SUPERVISOR</label>
               <li>
                 <a
@@ -60,6 +80,7 @@ function Sidebar() {
                   📈 Estadísticas
                 </a>
               </li>
+
               <li>
                 <a
                   href="/reports"
@@ -68,6 +89,7 @@ function Sidebar() {
                   🗂️ Reportes
                 </a>
               </li>
+
               <li>
                 <a
                   href="/reports-map"
@@ -79,10 +101,23 @@ function Sidebar() {
                 </a>
               </li>
 
-              {/* CONFIGURACIÓN (SOLO PARA ADMIN) */}
+              <li>
+                <a
+                  href="/shift-history"
+                  className={
+                    location.pathname.startsWith("/shift-history")
+                      ? "active"
+                      : ""
+                  }
+                >
+                  📜 Historial de Turnos
+                </a>
+              </li>
+
               {user.id_rol === 1 && (
                 <>
                   <label>OPCIONES ADMINISTRADOR</label>
+
                   <li>
                     <a
                       href="/admin/situations"
@@ -92,7 +127,6 @@ function Sidebar() {
                           : ""
                       }
                     >
-                      {" "}
                       📋 Situaciones e Instituciones
                     </a>
                   </li>
@@ -106,7 +140,6 @@ function Sidebar() {
                           : ""
                       }
                     >
-                      {" "}
                       🔒 Cuentas
                     </a>
                   </li>
@@ -116,8 +149,20 @@ function Sidebar() {
           )}
         </ul>
 
+        {/* ------- BOTONES DEL CENCO (TURNOS) ------- */}
         <div className="logout-container">
-          <a href="#" onClick={handleLogoutClick}>
+          {user.role === "CENCO" &&
+            (!hasActiveShift ? (
+              <a onClick={handleStartShift} className="start-shift-btn">
+                🔵 Iniciar Turno
+              </a>
+            ) : (
+              <a onClick={handleEndShift} className="end-shift-btn">
+                🔴 Cerrar Turno
+              </a>
+            ))}
+
+          <a href="#" onClick={handleLogoutClick} className="logout-btn">
             <LogoutIcon /> Cerrar Sesión
           </a>
         </div>
@@ -129,10 +174,10 @@ function Sidebar() {
         title="Cerrar Sesión"
       >
         <div>
-          <p> ¿Estás seguro/a de que deseas salir? </p>
+          <p>¿Estás seguro/a de que deseas salir?</p>
           <div className="modal-actions">
             <button className="modal-btn delete" onClick={handleConfirmLogout}>
-              Si
+              Sí
             </button>
             <button className="modal-btn no" onClick={handleCloseModal}>
               No

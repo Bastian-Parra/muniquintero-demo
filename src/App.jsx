@@ -23,7 +23,9 @@ import AccountsPage from "./pages/Admin/AccountsPage.jsx";
 import AdminPage from "./pages/Admin/AdminPage.jsx";
 import SituationsPage from "./pages/Admin/SituationsPage.jsx";
 import InstitutionsPage from "./pages/Admin/InstitutionsPage.jsx";
+import ShiftHistoryPage from "./pages/Admin/ShiftHistoryPage.jsx";
 import { Toaster, CheckmarkIcon, ErrorIcon } from "react-hot-toast";
+
 // components
 
 function App() {
@@ -65,6 +67,7 @@ function App() {
                 <Route path="/reports-map" element={<ReportsMapPage />} />
                 <Route path="/reports/:id" element={<ReportDetailPage />} />
                 <Route path="/statistics" element={<StatisticsPage />} />
+                <Route path="/shift-history" element={<ShiftHistoryPage />} />
                 <Route path="/admin" element={<AdminPage />}>
                   <Route index element={<AccountsPage />} />
                   <Route path="accounts" element={<AccountsPage />} />

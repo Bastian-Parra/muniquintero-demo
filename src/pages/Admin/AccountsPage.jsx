@@ -14,6 +14,8 @@ import BaseModal from "../../components/modals/BaseModal";
 import CreateUserForm from "../../components/admin/CreateUserForm";
 import AccountsTable from "../../components/admin/AccountsTable.jsx";
 import ToastsTypes from "../../components/toasts/toasts.js";
+import { useActiveShiftUsers } from "../../hooks/useActiveShiftUsers.js";
+import { useShiftHistory } from "../../hooks/useShiftHistory.js";
 
 function AccountsPage() {
   const [users, setUsers] = useState([]);
@@ -23,6 +25,8 @@ function AccountsPage() {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [createErrors, setCreateErrors] = useState({});
+  const { activeUsers } = useActiveShiftUsers();
+  const { history } = useShiftHistory();
 
   const [newUser, setNewUser] = useState({
     username: "",
@@ -158,20 +162,21 @@ function AccountsPage() {
 
   return (
     <ContainerSection className="users-content">
-        <CreateUserForm
-          handleCreateChange={handleCreateChange}
-          newUser={newUser}
-          handleCreateUser={handleCreateUser}
-          createErrors={createErrors}
-          isLoading={isLoading}
-        />
+      <CreateUserForm
+        handleCreateChange={handleCreateChange}
+        newUser={newUser}
+        handleCreateUser={handleCreateUser}
+        createErrors={createErrors}
+        isLoading={isLoading}
+      />
 
-        <AccountsTable
-          isLoading={isLoading}
-          users={users}
-          handleEditClick={handleEditClick}
-          handleDeleteClick={handleDeleteClick}
-        />
+      <AccountsTable
+        isLoading={isLoading}
+        users={users}
+        activeUsers={activeUsers}
+        handleEditClick={handleEditClick}
+        handleDeleteClick={handleDeleteClick}
+      />
 
       {/* Modal de Edición de Usuario */}
       <BaseModal

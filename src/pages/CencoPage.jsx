@@ -10,6 +10,7 @@ import CustomModal from "../components/modals/CustomModal.jsx";
 import SituationSelector from "../components/cenco/SituationSelector.jsx";
 import Form from "../components/cenco/Form.jsx";
 import Historial from "../components/cenco/Historial.jsx";
+import { useShiftSession } from "../hooks/useShiftSession.js";
 
 function CencoPage() {
   const { user } = useContext(AuthContext);
@@ -31,11 +32,12 @@ function CencoPage() {
   const [selectedInstitution, setSelectedInstitution] = useState("");
   const { institutions } = useInstitutions();
   const navigate = useNavigate();
+  const { activeShiftSession, hasActiveShift } = useShiftSession();
 
   // Redirige si el usuario no es CENCO
   useEffect(() => {
-    if (user.role !== "CENCO") navigate("/");
-  }, [user, navigate]);
+    if (!user || user.role !== "CENCO") navigate("/");
+  }, [user]);
 
   // Obtiene todos los reportes y filtra los del usuario
   useEffect(() => {
@@ -91,6 +93,11 @@ function CencoPage() {
         ? selectedInstitution
         : "Seguridad Ciudadana";
 
+      if (!hasActiveShift) {
+        alert("Debes iniciar un turno para crear reportes");
+        return;
+      }
+
       const formData = {
         shift,
         radio_operator: data.radio_operator,
@@ -110,6 +117,7 @@ function CencoPage() {
         latitude: location?.lat ?? null,
         longitude: location?.lng ?? null,
         reporter_id: user.id,
+        shift_session_id: activeShiftSession?.id,
       };
 
       await createReport(formData);

@@ -85,14 +85,14 @@ label {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  color: #c00;
-  font-weight: bold;
+  color: black;
   text-decoration: none;
 }
 
 .logout-container a:hover {
   background: #e0e0e0;
   transition: 0.5s;
+  cursor: pointer;
 }
 
 /* RESPONSIVE DESIGN */
@@ -117,15 +117,15 @@ label {
     margin-top: 80px;
     border-radius: 50%;
   }
-  
+
   aside {
     transform: translateX(-100%);
   }
-  
+
   aside.active {
     transform: translateX(0);
   }
-  
+
   .main-content {
     margin-left: 0;
   }

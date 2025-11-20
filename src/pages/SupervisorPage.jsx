@@ -14,19 +14,24 @@ import PieChart from "../components/supervisor/PieChart.jsx";
 import SituationMenu from "../components/supervisor/SituationMenu.jsx";
 import MostCommonSituations from "../components/supervisor/MostCommonSituations.jsx";
 import { useWeeklyStats } from "../hooks/useWeeklyStats.js";
-
+import RefreshButton from "../components/RefreshButton.jsx";
 Chart.register(...registerables);
 
 function SupervisorPage() {
+  const [refreshFlag, setRefreshFlag] = useState(0);
   const { dailyCount, weeklyCount, monthlyCount, weeklyStats, monthlyStats } =
-    useFetchStatistics();
+    useFetchStatistics(refreshFlag);
   const { reportsCount } = useReports();
-  const { currentWeekData, lastWeekData, loading, error } = useWeeklyStats();
+  const { currentWeekData, lastWeekData, loading, error } = useWeeklyStats(refreshFlag);
   const [selectedDay, setSelectedDay] = useState("Lunes");
   const [selectedShift, setSelectedShift] = useState("MAÑANA");
   const [selectedSituation, setSelectedSituation] = useState("");
   const [situationDetails, setSituationDetails] = useState("");
   const [toastShown, setToastShown] = useState(false);
+
+  const handleRefresh = () => {
+    setRefreshFlag((prev) => prev + 1);
+  };
 
   const openModal = (situation) => {
     setSelectedSituation(situation);
@@ -37,6 +42,7 @@ function SupervisorPage() {
     <>
       <ContainerSection>
         <div className="supervisor-page">
+          <RefreshButton onRefresh={handleRefresh} />
           <div className="container-general-stats">
             <div className="general-stats-inside">
               <GeneralStats

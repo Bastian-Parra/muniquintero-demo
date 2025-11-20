@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react'
 import StatisticsAPI from '../api/statistics.js'
 
-export function useFetchStatistics() {
+export function useFetchStatistics(refreshFlag) {
     const [dailyCount, setDailyCount] = useState(0)
     const [weeklyCount, setWeeklyCount] = useState(0)
     const [monthlyCount, setMonthlyCount] = useState(0)
@@ -35,7 +35,7 @@ export function useFetchStatistics() {
         }
         
         fetchStatistics()
-    }, [])
+    }, [refreshFlag])
 
     return { dailyCount, weeklyCount, monthlyCount, weeklyStats, monthlyStats, selectedMap, setSelectedMap }
 }

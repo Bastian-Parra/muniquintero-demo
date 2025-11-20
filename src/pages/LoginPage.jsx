@@ -7,9 +7,15 @@ import "../assets/styles/login.css";
 import { ErrorIcon, LoginIcon } from "../components/icons/LoginIcons.jsx";
 import LogoComponent from "../components/Logo.jsx";
 
+import TurnModal from "../components/modals/TurnModal.jsx";
+import { useShiftSession } from "../hooks/useShiftSession.js";
+
 function LoginPage() {
   const navigate = useNavigate();
   const [showError, setShowError] = useState(false);
+  const [showTurnModal, setShowTurnModal] = useState(false);
+
+  const { hasActiveShift } = useShiftSession();
 
   const {
     register,
@@ -26,16 +32,27 @@ function LoginPage() {
     setErrors,
   } = useAuth();
 
+  // CUANDO usuario se autentica
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && user) {
       if (user.role === "CENCO") {
+        // Si CENCO no tiene turno activo -> mostrar modal
+        if (!hasActiveShift) {
+          setShowTurnModal(true);
+          return;
+        }
+
+        // Si tiene turno activo, lo dejamos entrar
         navigate("/cenco-dashboard");
-      } else if (user.role === "SUPERVISOR") {
+      }
+
+      if (user.role === "SUPERVISOR") {
         navigate("/supervisor-dashboard");
       }
     }
-  }, [isAuthenticated, user, navigate]);
+  }, [isAuthenticated, user, navigate, hasActiveShift]);
 
+  // Manejo errores login
   useEffect(() => {
     if (loginErrors.length > 0) {
       setShowError(true);
@@ -51,21 +68,34 @@ function LoginPage() {
     login(values);
   });
 
+  // Callback cuando inicia turno
+  const handleShiftStarted = () => {
+    setShowTurnModal(false);
+    navigate("/cenco-dashboard");
+  };
+
   return (
     <>
+      {/* Modal de TURNOS */}
+      <TurnModal
+        isOpen={showTurnModal}
+        user={user}
+        onShiftStarted={handleShiftStarted}
+      />
+
       <ContainerSection className="login-section">
-        {loginErrors.map((error, index) => {
-          return (
-            <div className="error-login" key={index}>
-              <ErrorIcon />
-              {error}
-            </div>
-          );
-        })}
+        {loginErrors.map((error, index) => (
+          <div className="error-login" key={index}>
+            <ErrorIcon />
+            {error}
+          </div>
+        ))}
+
         <form className="login-form" onSubmit={onSubmit}>
           <div id="logo-container">
             <LogoComponent />
           </div>
+
           <input
             type="email"
             placeholder="Correo"
@@ -109,8 +139,8 @@ function LoginPage() {
               SUPERVISOR
             </label>
           </div>
+
           <button type="submit">
-            {" "}
             <LoginIcon /> Ingresar
           </button>
         </form>

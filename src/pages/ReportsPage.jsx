@@ -266,15 +266,55 @@ function ReportsPage() {
                 </tbody>
               </table>
               <div className="pagination">
-                {[...Array(totalPages)].map((_, index) => (
-                  <button
-                    key={index + 1}
-                    onClick={() => paginate(index + 1)}
-                    className={currentPage === index + 1 ? "active" : ""}
-                  >
-                    {index + 1}
-                  </button>
-                ))}
+                {totalPages > 1 && (
+                  <>
+                    <button
+                      onClick={() => paginate(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className="pagination-arrow"
+                    >
+                      ←
+                    </button>
+
+                    {currentPage > 2 && (
+                      <>
+                        <button onClick={() => paginate(1)}>1</button>
+                        {currentPage > 3 && <span className="pagination-dots">...</span>}
+                      </>
+                    )}
+
+                    {currentPage > 1 && (
+                      <button onClick={() => paginate(currentPage - 1)}>
+                        {currentPage - 1}
+                      </button>
+                    )}
+
+                    <button className="active">{currentPage}</button>
+
+                    {currentPage < totalPages && (
+                      <button onClick={() => paginate(currentPage + 1)}>
+                        {currentPage + 1}
+                      </button>
+                    )}
+
+                    {currentPage < totalPages - 1 && (
+                      <>
+                        {currentPage < totalPages - 2 && <span className="pagination-dots">...</span>}
+                        <button onClick={() => paginate(totalPages)}>
+                          {totalPages}
+                        </button>
+                      </>
+                    )}
+
+                    <button
+                      onClick={() => paginate(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className="pagination-arrow"
+                    >
+                      →
+                    </button>
+                  </>
+                )}
               </div>
             </>
           )}

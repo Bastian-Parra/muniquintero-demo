@@ -16,6 +16,7 @@ solo se simulan respuestas de API en `src/api/demoAdapter.js`.
 
 Con `VITE_PORTFOLIO_DEMO=true`, la ruta `/` muestra una vista con datos simulados.
 Con `VITE_PORTFOLIO_DEMO=true`, la app usa tus páginas reales con datos simulados.
+Credenciales sugeridas visibles en login demo: `demo@demo.cl` / `demo123`.
 
 ## Deploy demo en Vercel
 

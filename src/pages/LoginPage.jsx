@@ -11,6 +11,8 @@ import TurnModal from "../components/modals/TurnModal.jsx";
 import { useShiftSession } from "../hooks/useShiftSession.js";
 
 function LoginPage() {
+  const isPortfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === "true";
+
   const navigate = useNavigate();
   const [showError, setShowError] = useState(false);
   const [showTurnModal, setShowTurnModal] = useState(false);
@@ -22,7 +24,15 @@ function LoginPage() {
     handleSubmit,
     formState: { errors },
     setError,
-  } = useForm();
+  } = useForm({
+    defaultValues: isPortfolioDemo
+      ? {
+          username: "demo@demo.cl",
+          password: "demo123",
+          role: "SUPERVISOR",
+        }
+      : undefined,
+  });
 
   const {
     user,
@@ -92,6 +102,14 @@ function LoginPage() {
         ))}
 
         <form className="login-form" onSubmit={onSubmit}>
+          {isPortfolioDemo && (
+            <div className="error" style={{ marginBottom: "10px" }}>
+              <span>
+                Demo portafolio: usa <strong>demo@demo.cl</strong> / <strong>demo123</strong>
+              </span>
+            </div>
+          )}
+
           <div id="logo-container">
             <LogoComponent />
           </div>

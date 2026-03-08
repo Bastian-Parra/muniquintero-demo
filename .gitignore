@@ -31,3 +31,4 @@ dist-ssr/
 # Otros
 *.local
 coverage/       # Si usas pruebas
+.vercel

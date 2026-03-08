@@ -21,9 +21,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   padding: 10px;
-  /* permite que las cartas bajen si no cabe el ancho */
   gap: 10px;
-  /* espacio entre tarjetas */
 }
 
 .monthly-stat-chart h1 {
@@ -207,34 +205,14 @@
 /* ============================= */
 /*       RESPONSIVE MOBILE       */
 /* ============================= */
-@media (max-width: 1400px) {
-  .stat-card p {
-    font-size: 48px;
-    /* reduce número */
-  }
 
-  .stat-card h2 {
-    font-size: 16px;
-    /* títulos más compactos */
-  }
-
-  .stat-card {
-    min-width: 120px;
-    padding: 10px;
-  }
-}
-
-
-@media (max-width: 900px) {
-
-  /* Layout general: todo en columnas */
+@media (min-width: 350px) and (max-width: 1200px) {
   .supervisor-page {
     display: flex;
     flex-direction: column;
     gap: 15px;
   }
 
-  /* General stats + common situations arriba */
   .container-general-stats {
     flex-direction: column;
     width: 100%;
@@ -244,14 +222,12 @@
     width: 100%;
   }
 
-  /* Weekly chart: 100% en móvil */
   .weekly-chart-container {
     width: 100%;
     height: auto;
     padding-bottom: 20px;
   }
 
-  /* Pie chart + filtered chart: una sola columna */
   .container-charts {
     flex-direction: column;
     width: 100%;
@@ -263,7 +239,6 @@
     width: 100%;
   }
 
-  /* Evitar alturas fijas en móvil (rompe charts) */
   .filtered-container {
     max-height: none;
   }

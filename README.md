@@ -1,29 +1,27 @@
-<VirtualHost *:80>
-    ServerName segpublica.muniquintero.cl
-    Redirect permanent / https://segpublica.muniquintero.cl/
-</VirtualHost>
+# Muni Frontend
 
-<IfModule mod_ssl.c>
-<VirtualHost *:443>
-    ServerName segpublica.muniquintero.cl
-    DocumentRoot /var/www/segpublica
+Frontend en React + Vite.
 
-    SSLEngine on
-    SSLCertificateFile /etc/letsencrypt/live/segpublica.muniquintero.cl/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/segpublica.muniquintero.cl/privkey.pem
+## Modo portafolio (demo sin backend)
 
-    <Directory /var/www/segpublica>
-        AllowOverride All
-        Require all granted
-        RewriteEngine On
-        RewriteBase /
-        RewriteRule ^index\.html$ - [L]
-        RewriteCond %{REQUEST_FILENAME} !-f
-        RewriteCond %{REQUEST_FILENAME} !-d
-        RewriteRule . /index.html [L]
-    </Directory>
+Este proyecto soporta un modo demo para publicar en Vercel sin conectar APIs internas.
 
-    ProxyPass /api http://localhost:4000/api
-    ProxyPassReverse /api http://localhost:4000/api
-</VirtualHost>
-</IfModule>
+1. Copia `.env.example` a `.env`.
+2. Verifica que `VITE_PORTFOLIO_DEMO=true`.
+3. Ejecuta local:
+   - `pnpm install`
+   - `pnpm dev`
+
+Con `VITE_PORTFOLIO_DEMO=true`, la ruta `/` muestra una vista con datos simulados.
+
+## Deploy demo en Vercel
+
+1. Sube el repo a GitHub.
+2. Importa el proyecto en Vercel.
+3. Variables de entorno recomendadas:
+   - `VITE_PORTFOLIO_DEMO=true`
+   - `VITE_API_URL=https://api.example.com`
+4. Build command: `pnpm build`
+5. Output directory: `dist`
+
+El archivo `vercel.json` ya incluye rewrite a `index.html` para rutas SPA.

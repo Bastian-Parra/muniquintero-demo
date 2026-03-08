@@ -5,6 +5,8 @@ Frontend en React + Vite.
 ## Modo portafolio (demo sin backend)
 
 Este proyecto soporta un modo demo para publicar en Vercel sin conectar APIs internas.
+En este modo se mantiene el flujo real de la app (login, layout, sidebar, supervisor) y
+solo se simulan respuestas de API en `src/api/demoAdapter.js`.
 
 1. Copia `.env.example` a `.env`.
 2. Verifica que `VITE_PORTFOLIO_DEMO=true`.
@@ -13,6 +15,7 @@ Este proyecto soporta un modo demo para publicar en Vercel sin conectar APIs int
    - `pnpm dev`
 
 Con `VITE_PORTFOLIO_DEMO=true`, la ruta `/` muestra una vista con datos simulados.
+Con `VITE_PORTFOLIO_DEMO=true`, la app usa tus páginas reales con datos simulados.
 
 ## Deploy demo en Vercel
 

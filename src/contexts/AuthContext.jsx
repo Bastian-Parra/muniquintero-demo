@@ -2,6 +2,15 @@ import Cookies from 'js-cookie'
 import { createContext, useContext, useEffect, useState } from 'react'
 import {registerAPI, loginAPI, verifyTokenAPI} from '../api/auth.js'
 export const AuthContext = createContext()
+const isPortfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true'
+
+const createDemoUser = (role = 'SUPERVISOR') => ({
+    id: role === 'SUPERVISOR' ? 101 : 202,
+    id_rol: role === 'SUPERVISOR' ? 1 : 2,
+    name: role === 'SUPERVISOR' ? 'Supervisor Demo' : 'Operador Demo',
+    username: role === 'SUPERVISOR' ? 'supervisor.demo@portfolio.local' : 'cenco.demo@portfolio.local',
+    role
+})
 
 export const useAuth = () => {
     const context = useContext(AuthContext)
@@ -20,6 +29,14 @@ export const AuthProvider = ({children}) => {
     const [errors, setErrors] = useState([])
 
     const register = async (user) => {
+        if (isPortfolioDemo) {
+            const demoUser = createDemoUser(user?.role || 'SUPERVISOR')
+            Cookies.set('token', 'demo-token')
+            setUser(demoUser)
+            setIsAuthenticated(true)
+            return
+        }
+
         try {
             const res = await registerAPI(user)
             Cookies.set("token", res.data.token)
@@ -31,6 +48,14 @@ export const AuthProvider = ({children}) => {
     }
 
     const login = async (user) => {
+        if (isPortfolioDemo) {
+            const demoUser = createDemoUser(user?.role || 'SUPERVISOR')
+            Cookies.set('token', 'demo-token')
+            setIsAuthenticated(true)
+            setUser(demoUser)
+            return
+        }
+
         try {
             const res = await loginAPI(user)
             Cookies.set("token", res.data.token)
@@ -52,6 +77,22 @@ export const AuthProvider = ({children}) => {
 
     useEffect(() => {
         async function checkLogin() {
+            if (isPortfolioDemo) {
+                const token = Cookies.get('token')
+
+                if (!token) {
+                    setIsAuthenticated(false)
+                    setUser(null)
+                    setLoading(false)
+                    return
+                }
+
+                setIsAuthenticated(true)
+                setUser(createDemoUser('SUPERVISOR'))
+                setLoading(false)
+                return
+            }
+
             const token = Cookies.get('token'); // Accede directamente a la cookie 'token'
             
             if (!token) {

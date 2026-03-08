@@ -24,14 +24,11 @@ import AdminPage from "./pages/Admin/AdminPage.jsx";
 import SituationsPage from "./pages/Admin/SituationsPage.jsx";
 import InstitutionsPage from "./pages/Admin/InstitutionsPage.jsx";
 import ShiftHistoryPage from "./pages/Admin/ShiftHistoryPage.jsx";
-import PortfolioDemoPage from "./pages/PortfolioDemoPage.jsx";
 import { Toaster, CheckmarkIcon, ErrorIcon } from "react-hot-toast";
 
 // components
 
 function App() {
-  const isPortfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === "true";
-
   return (
     <AuthProvider>
       <Toaster
@@ -78,12 +75,8 @@ function App() {
                   <Route path="institutions" element={<InstitutionsPage />} />
                 </Route>
               </Route>
-              <Route
-                path="/"
-                element={isPortfolioDemo ? <PortfolioDemoPage /> : <HomePage />}
-              ></Route>
+              <Route path="/" element={<HomePage />}></Route>
               <Route path="/login" element={<HomePage />}></Route>
-              <Route path="/demo" element={<PortfolioDemoPage />}></Route>
               <Route path="/404" element={<Error404 />} />
               <Route path="*" element={<Navigate to="/404" />} />
             </Routes>

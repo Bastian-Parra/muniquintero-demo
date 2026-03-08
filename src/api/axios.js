@@ -1,10 +1,17 @@
 import axios from 'axios'
 import Cookies from 'js-cookie'
+import { demoAdapter } from './demoAdapter.js'
+
+const isPortfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true'
 
 const instance = axios.create({
     baseURL: `${import.meta.env.VITE_API_URL}`,
     withCredentials: true
 })
+
+if (isPortfolioDemo) {
+    instance.defaults.adapter = demoAdapter
+}
 
 instance.interceptors.request.use(
     (config) => {
